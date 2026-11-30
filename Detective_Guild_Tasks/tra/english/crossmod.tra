@@ -1,0 +1,7 @@
+@0 = ~So you mentioned some kind of trinket, <CHARNAME>? Spit it out.~
+@1 = ~Look what I found in the guild archives. Seems it was left behind by Adelard. There are dwarven runes on the vial.~
+@2 = ~Whoa there, <CHARNAME>! Hand it over, eh? Much obliged! *Kagain narrows his eyes, squinting hard at the runes etched upon the thick-glass vial.* This is Grundblood—an elixir o' the ancient clans. It grants great might. Dwarves of the Prime don't brew the likes o' this anymore; the secret of its makin' was lost eons ago. We're all but runts compared to them who came before...~
+@3 = ~Look at that shimmering crap swirling around in there. Are we even sure it won't kill you? Does it really make sense to take that kind of risk?~
+@4 = ~It sure does. Reckon they mixed some calcite in there... Well, it's not the best way to die, but it ain't gonna keep me out o' the game. Tell ya what, I'm drinkin' this. But if this turns out to be a trick of some smilin' imp—ya'd better remember to raise me from the dead, got it? *Before drinking the potion, the dwarf mutters an unfamiliar prayer in some strange, clearly ancient tongue.* Yeh-heh-VEH gish-MEE tak-KEEF veh-kha-SEEN... kef-NAH khah-YAH!~
+@5 = ~You alright, Kagain?~
+@6 = ~Hell if I know, hold on. *The dwarf freezes for a while, listening intently to himself.* Hrr! Not bad. Damn me, not bad at all! Feels like I just shook off a hundred years!~

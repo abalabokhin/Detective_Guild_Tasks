@@ -1,0 +1,72 @@
+BACKUP ~weidu_external/detective_guild_tasks/backup~
+AUTHOR ~Scheele and Paladin84~
+VERSION ~1.0~
+
+LANGUAGE ~English~ ~english~ ~Detective_Guild_Tasks/tra/english/setup.tra~
+LANGUAGE ~Russian~ ~russian~ ~Detective_Guild_Tasks/tra/russian/setup.tra~
+
+BEGIN @0 DESIGNATED 0
+REQUIRE_PREDICATE (GAME_IS ~tob bgt bg2ee eet~) ~This add-on requires BGII: Throne of Bhaal, BGT, BGII: Enhanced Edition, or EET.~
+REQUIRE_COMPONENT ~SearchGuild.tp2~ ~0~ @1
+REQUIRE_PREDICATE (FILE_EXISTS_IN_GAME ~AN0450.are~ AND FILE_EXISTS_IN_GAME ~AN0450.bcs~) ~The Detective Guild headquarters resources are missing. Reinstall Detective Guild of Athkatla first.~
+
+OUTER_SET is_ee = GAME_IS ~bg2ee eet~
+OUTER_SPRINT tra_root ~Detective_Guild_Tasks/tra~
+OUTER_SPRINT portrait_root ~Detective_Guild_Tasks/portraits~
+OUTER_SPRINT sound_root ~Detective_Guild_Tasks/sounds~
+OUTER_SPRINT sound_ext ~ogg~
+ACTION_IF !is_ee BEGIN
+  OUTER_SPRINT tra_root ~weidu_external/detective_guild_tasks/tra~
+  OUTER_SPRINT portrait_root ~Detective_Guild_Tasks/portraits/classic~
+  OUTER_SPRINT sound_root ~Detective_Guild_Tasks/sounds/classic~
+  OUTER_SPRINT sound_ext ~wav~
+  ACTION_DEFINE_ARRAY dgt_reload_tra BEGIN setup END
+
+  LAF HANDLE_CHARSETS
+    INT_VAR from_utf8 = 1 infer_charsets = 1
+    STR_VAR tra_path = ~Detective_Guild_Tasks/tra~ out_path = EVAL ~%tra_root%~ reload_array = ~dgt_reload_tra~
+  END
+END
+
+COPY ~Detective_Guild_Tasks/cre/ANSQUEL.CRE~ ~override~
+  SAY NAME1 @3
+  SAY NAME2 @3
+
+COPY ~Detective_Guild_Tasks/cre/ANDONUT.CRE~ ~override~
+  SAY NAME1 @4
+  SAY NAME2 @4
+  WRITE_ASCII SCRIPT_OVERRIDE ~ANdonut~ #8
+
+COPY ~Detective_Guild_Tasks/cre/ANBGBODY.CRE~ ~override~
+  SAY NAME1 @5
+  SAY NAME2 @5
+
+COPY ~%portrait_root%/ANSQUELS.bmp~ ~override~
+     ~%portrait_root%/ANSQUELL.bmp~ ~override~
+
+COPY ~%sound_root%/ANDON01.%sound_ext%~ ~override/ANDON01.wav~
+     ~%sound_root%/ANDON02.%sound_ext%~ ~override/ANDON02.wav~
+     ~%sound_root%/ANDON03.%sound_ext%~ ~override/ANDON03.wav~
+
+COMPILE ~Detective_Guild_Tasks/scripts/ANdonut.baf~
+EXTEND_TOP ~AN0450.bcs~ ~Detective_Guild_Tasks/scripts/AN0450squel.baf~
+
+ACTION_IF is_ee BEGIN
+  ADD_JOURNAL @100 @101 @102 @103 @104 USING ~%tra_root%/%LANGUAGE%/setup.tra~
+END
+
+// Compile Donut first because ANsquel.d appends states to his dialogue.
+COMPILE ~Detective_Guild_Tasks/dlg/ANdonut.d~ USING ~%tra_root%/%LANGUAGE%/ANdonut.tra~
+COMPILE ~Detective_Guild_Tasks/dlg/ANsquel.d~ USING ~%tra_root%/%LANGUAGE%/setup.tra~ ~%tra_root%/%LANGUAGE%/ANsquel.tra~
+
+// Other BG1NPCSoA components can create the dialogue without installing Kagain.
+ACTION_IF FILE_EXISTS_IN_GAME ~7XCRE71.cre~ AND FILE_EXISTS_IN_GAME ~7XkagaJ.dlg~ BEGIN
+  COPY ~Detective_Guild_Tasks/spl/ANGRUND.SPL~ ~override~
+    SAY NAME1 @2
+    SAY NAME2 @2
+    // Clear the description string references inherited from the source spell.
+    WRITE_LONG 0x50 0xffffffff
+    WRITE_LONG 0x54 0xffffffff
+
+  COMPILE ~Detective_Guild_Tasks/dlg/ANkagain.d~ USING ~%tra_root%/%LANGUAGE%/crossmod.tra~
+END
